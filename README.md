@@ -1,27 +1,32 @@
-# SauceDemo Automation Suite - Playwright
+SauceDemo Automation Suite - Playwright
+This repository contains a comprehensive automated End-to-End (E2E) test suite for the SauceDemo website. The project is designed with scalability and maintainability in mind, utilizing the Page Object Model (POM) pattern.
 
-This repository contains an automated End-to-End (E2E) test suite for the [SauceDemo](https://www.saucedemo.com/) website. This project demonstrates proficiency in modern web automation using Playwright and TypeScript.
+🛠 Framework & Tools
+Framework: Playwright
 
-## 🛠 Framework & Tools
-- **Framework:** [Playwright](https://playwright.dev/)
-- **Language:** TypeScript
-- **Test Runner:** Playwright Test
-- **CI/CD:** GitHub Actions (configured)
+Language: TypeScript
 
-## 📂 Project Structure
-```text
-hubexo-test-automation/
-├── .github/workflows/     # CI/CD configuration for GitHub Actions
-├── tests/                 # Test scripts (saucedemo.spec.ts)
-├── playwright.config.ts   # Main Playwright configuration
-├── package.json           # Project dependencies and scripts
+Pattern: Page Object Model (POM)
+
+CI/CD: GitHub Actions
+
+📂 Project Structure
+Plaintext
+├── .github/               # GitHub Actions CI/CD configuration
+├── data/                  # Test data management (credentials, product info)
+├── pages/                 # Page Object Models (Encapsulated page logic)
+├── tests/                 # Test specifications (.spec.ts)
+├── utils/                 # Shared helper functions and common methods
+├── playwright-report/     # Automatically generated HTML reports
+├── playwright.config.ts   # Global Playwright configuration
+├── package.json           # Dependencies and scripts
 └── README.md              # Project documentation
 🔧 Installation
 Run these commands in your terminal to set up the local environment:
 
 Bash
 # 1. Clone this repository
-git clone [https://github.com/erzaspecter/hubexo-test-automation.git](https://github.com/erzaspecter/hubexo-test-automation.git)
+git clone https://github.com/erzaspecter/hubexo-test-automation.git
 
 # 2. Enter the project directory
 cd hubexo-test-automation
@@ -35,7 +40,7 @@ npx playwright install
 Execute these commands to run the test and view the results:
 
 Bash
-# Run tests in Headless mode
+# Run all tests in Headless mode
 npx playwright test
 
 # Run tests with Browser Visible (Headed)
@@ -43,13 +48,11 @@ npx playwright test --headed
 
 # Open the interactive HTML Test Report
 npx playwright show-report
-📝 Test Scenario Covered
-The script tests/saucedemo.spec.ts automates:
+📝 Test Scenarios Covered
+The automation suite covers the full requirements for the SauceDemo exercise:
 
-Login with standard_user.
+Multi-User Login Validation: Testing various user profiles (standard, locked_out, problem, etc.) and verifying correct redirection or error messages.
 
-Adding "Sauce Labs Backpack" to the cart.
+Product Management: Adding specific items to the cart and verifying name, quantity, and persistence.
 
-Completing the checkout form (First Name, Last Name, Postal Code).
-
-Verifying the order success message: "Thank you for your order!".
+End-to-End Checkout Flow: Automating the full journey from cart to the "Thank you for your order!" confirmation page.
