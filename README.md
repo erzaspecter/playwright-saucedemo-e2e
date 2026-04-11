@@ -1,17 +1,15 @@
-SauceDemo Automation Suite - Playwright
-This repository contains a comprehensive automated End-to-End (E2E) test suite for the SauceDemo website. The project is designed with scalability and maintainability in mind, utilizing the Page Object Model (POM) pattern.
+# SauceDemo Automation Suite - Playwright
 
-🛠 Framework & Tools
-Framework: Playwright
+This repository contains a comprehensive automated End-to-End (E2E) test suite for the **SauceDemo** website. The project is designed with scalability and maintainability in mind, utilizing the **Page Object Model (POM)** pattern.
 
-Language: TypeScript
+## 🛠 Framework & Tools
+* **Framework:** Playwright
+* **Language:** TypeScript
+* **Pattern:** Page Object Model (POM)
+* **CI/CD:** GitHub Actions
 
-Pattern: Page Object Model (POM)
-
-CI/CD: GitHub Actions
-
-📂 Project Structure
-Plaintext
+## 📂 Project Structure
+```text
 ├── .github/               # GitHub Actions CI/CD configuration
 ├── data/                  # Test data management (credentials, product info)
 ├── pages/                 # Page Object Models (Encapsulated page logic)
@@ -21,12 +19,12 @@ Plaintext
 ├── playwright.config.ts   # Global Playwright configuration
 ├── package.json           # Dependencies and scripts
 └── README.md              # Project documentation
+
 🔧 Installation
 Run these commands in your terminal to set up the local environment:
 
-Bash
 # 1. Clone this repository
-git clone https://github.com/erzaspecter/hubexo-test-automation.git
+git clone [https://github.com/erzaspecter/hubexo-test-automation.git](https://github.com/erzaspecter/hubexo-test-automation.git)
 
 # 2. Enter the project directory
 cd hubexo-test-automation
@@ -36,10 +34,10 @@ npm install
 
 # 4. Install Playwright browser binaries
 npx playwright install
+
 🏃 Running the Tests
 Execute these commands to run the test and view the results:
 
-Bash
 # Run all tests in Headless mode
 npx playwright test
 
@@ -48,6 +46,7 @@ npx playwright test --headed
 
 # Open the interactive HTML Test Report
 npx playwright show-report
+
 📝 Test Scenarios Covered
 The automation suite covers the full requirements for the SauceDemo exercise:
 
