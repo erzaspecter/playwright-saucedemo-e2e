@@ -1,51 +1,65 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
-test.describe('SauceDemo E2E Tests', () => {
+const USERS = [
+  'standard_user',
+  'locked_out_user',
+  'problem_user',
+  'performance_glitch_user',
+  'error_user',
+  'visual_user'
+];
 
-  test('User should be able to complete a standard checkout flow', async ({ page }) => {
-    // 1. Navigate to the website
-    await page.goto('https://www.saucedemo.com/');
+test.describe('SauceDemo Automation Suite', () => {
+  
+  // 1. LOGIN SCENARIOS (Positive & Negative)
+  for (const user of USERS) {
+    test(`Login test for: ${user}`, async ({ page }) => {
+      const loginPage = new LoginPage(page);
+      await loginPage.navigate();
+      await loginPage.login(user, 'secret_sauce');
 
-    // 2. Login process
-    // Menggunakan data-test agar script tidak mudah patah jika UI berubah
-    await page.fill('[data-test="username"]', 'standard_user');
-    await page.fill('[data-test="password"]', 'secret_sauce');
-    await page.click('[data-test="login-button"]');
+      if (user === 'locked_out_user') {
+        const error = await loginPage.getErrorMessage();
+        expect(error).toContain('Sorry, this user has been locked out.');
+      } else {
+        await loginPage.validateLoginSuccess();
+      }
+    });
+  }
 
-    // 3. Validation: Pastikan berhasil masuk ke halaman produk
-    await expect(page).toHaveURL(/inventory.html/);
-    await expect(page.locator('.title')).toHaveText('Products');
+  // 2. CHECKOUT FLOW (Untuk standard_user)
+  test('Complete Checkout Flow - standard_user', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
 
-    // 4. Add "Sauce Labs Backpack" to cart
-    await page.click('[data-test="add-to-cart-sauce-labs-backpack"]');
+    // Add Product
+    const productName = 'Sauce Labs Backpack';
+    await page.locator(`//div[text()="${productName}"]/ancestor::div[@class="inventory_item"]//button`).click();
     
-    // 5. Open Shopping Cart
-    await page.click('.shopping_cart_link');
-    
-    // Validation: Cek apakah barangnya benar ada di keranjang
-    await expect(page.locator('.inventory_item_name')).toHaveText('Sauce Labs Backpack');
+    // Go to Cart
+    await page.locator('.shopping_cart_link').click();
+    await expect(page.locator('.inventory_item_name')).toHaveText(productName);
     await expect(page.locator('.cart_quantity')).toHaveText('1');
 
-    // 6. Checkout Process
-    await page.click('[data-test="checkout"]');
+    // Checkout
+    await page.locator('[data-test="checkout"]').click();
     
-    // Information Entry
-    await page.fill('[data-test="firstName"]', 'Erza');
-    await page.fill('[data-test="lastName"]', 'Akbar');
-    await page.fill('[data-test="postalCode"]', '14230');
-    await page.click('[data-test="continue"]');
+    // Fill Info (Random Data)
+    await page.locator('[data-test="firstName"]').fill('Erza');
+    await page.locator('[data-test="lastName"]').fill('Akbar');
+    await page.locator('[data-test="postalCode"]').fill('14230');
+    await page.locator('[data-test="continue"]').click();
+
+    // Finish
+    await page.locator('[data-test="finish"]').click();
+
+    // Verify
+    await expect(page.locator('.complete-header')).toHaveText('Thank you for your order!');
     
-    // 7. Overview & Finish
-    await expect(page.locator('.title')).toHaveText('Checkout: Overview');
-    await page.click('[data-test="finish"]');
-    
-    // 8. Final Assertion: Success Message
-    const successMessage = page.locator('.complete-header');
-    await expect(successMessage).toHaveText('Thank you for your order!');
-    
-    // Back to products
-    await page.click('[data-test="back-to-products"]');
+    // Back Home
+    await page.locator('[data-test="back-to-products"]').click();
     await expect(page).toHaveURL(/inventory.html/);
   });
-
 });
