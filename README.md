@@ -10,7 +10,7 @@ This repository contains an automated End-to-End (E2E) test suite for the [Sauce
 
 ## 📂 Project Structure
 ```text
-hubexo-test/
+hubexo-test-automation/
 ├── .github/workflows/     # CI/CD configuration for GitHub Actions
 ├── tests/                 # Test scripts (saucedemo.spec.ts)
 ├── playwright.config.ts   # Main Playwright configuration
@@ -24,7 +24,7 @@ Bash
 git clone [https://github.com/erzaspecter/hubexo-test-automation.git](https://github.com/erzaspecter/hubexo-test-automation.git)
 
 # 2. Enter the project directory
-cd hubexo-test
+cd hubexo-test-automation
 
 # 3. Install all dependencies
 npm install
