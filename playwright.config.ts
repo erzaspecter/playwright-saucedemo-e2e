@@ -22,6 +22,9 @@ export default defineConfig({
 
     /* Ambil screenshot & video HANYA kalau tesnya gagal (biar gak menuh-menuhin storage) */
     trace: 'on-first-retry',
+    launchOptions: {
+      slowMo: 1000, // Memberikan jeda 1 detik (1000ms) di setiap gerakan
+    },
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
