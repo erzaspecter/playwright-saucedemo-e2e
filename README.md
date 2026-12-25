@@ -19,25 +19,29 @@ This repository contains a comprehensive automated End-to-End (E2E) test suite f
 ├── playwright.config.ts   # Global Playwright configuration
 ├── package.json           # Dependencies and scripts
 └── README.md              # Project documentation
+```
 
-🔧 Installation
+## 🔧 Installation
 Run these commands in your terminal to set up the local environment:
 
+```bash
 # 1. Clone this repository
-git clone [https://github.com/erzaspecter/hubexo-test-automation.git](https://github.com/erzaspecter/hubexo-test-automation.git)
+git clone https://github.com/erzaspecter/playwright-saucedemo-e2e.git
 
 # 2. Enter the project directory
-cd hubexo-test-automation
+cd playwright-saucedemo-e2e
 
 # 3. Install all dependencies
 npm install
 
 # 4. Install Playwright browser binaries
 npx playwright install
+```
 
-🏃 Running the Tests
+## 🏃 Running the Tests
 Execute these commands to run the test and view the results:
 
+```bash
 # Run all tests in Headless mode
 npx playwright test
 
@@ -46,12 +50,11 @@ npx playwright test --headed
 
 # Open the interactive HTML Test Report
 npx playwright show-report
+```
 
-📝 Test Scenarios Covered
+## 📝 Test Scenarios Covered
 The automation suite covers the full requirements for the SauceDemo exercise:
 
-Multi-User Login Validation: Testing various user profiles (standard, locked_out, problem, etc.) and verifying correct redirection or error messages.
-
-Product Management: Adding specific items to the cart and verifying name, quantity, and persistence.
-
-End-to-End Checkout Flow: Automating the full journey from cart to the "Thank you for your order!" confirmation page.
+- **Multi-User Login Validation:** Testing various user profiles (standard, locked_out, problem, etc.) and verifying correct redirection or error messages.
+- **Product Management:** Adding specific items to the cart and verifying name, quantity, and persistence.
+- **End-to-End Checkout Flow:** Automating the full journey from cart to the "Thank you for your order!" confirmation page.

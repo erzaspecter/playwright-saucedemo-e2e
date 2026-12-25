@@ -1,5 +1,5 @@
 {
-  "name": "hubexo-test",
+  "name": "playwright-saucedemo-e2e",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
